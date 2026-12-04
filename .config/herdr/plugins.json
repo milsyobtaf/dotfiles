@@ -1,5 +1,79 @@
 [
   {
+    "plugin_id": "dnzzl.automations",
+    "name": "Automations",
+    "version": "0.14.0",
+    "min_herdr_version": "0.8.0",
+    "description": "Cron-scheduled agent prompts for Herdr — the trigger layer: prompt + cron, agent launched in a fresh worktree or the repo root.",
+    "manifest_path": "/Users/younsdus/github/dotfiles/.config/herdr/plugins/github-installations/dnzzl.automations-c6e92c72ec60/70019-0/checkout/herdr-plugin.toml",
+    "plugin_root": "/Users/younsdus/github/dotfiles/.config/herdr/plugins/github-installations/dnzzl.automations-c6e92c72ec60/70019-0/checkout",
+    "enabled": true,
+    "platforms": [
+      "linux",
+      "macos"
+    ],
+    "build": [
+      {
+        "command": [
+          "sh",
+          "scripts/install.sh"
+        ]
+      }
+    ],
+    "startup": [
+      {
+        "command": [
+          "./bin/herdr-automations",
+          "daemon"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "install-cli",
+        "title": "Automations: put herdr-automations on your PATH",
+        "contexts": [
+          "workspace"
+        ],
+        "command": [
+          "./bin/herdr-automations",
+          "install-cli"
+        ]
+      },
+      {
+        "id": "run-now",
+        "title": "Automations: run now",
+        "contexts": [
+          "workspace"
+        ],
+        "command": [
+          "./bin/herdr-automations",
+          "run",
+          "--pick"
+        ]
+      }
+    ],
+    "panes": [
+      {
+        "id": "board",
+        "title": "Automations",
+        "placement": "overlay",
+        "command": [
+          "./bin/herdr-automations",
+          "pane"
+        ]
+      }
+    ],
+    "source": {
+      "kind": "github",
+      "owner": "DnzzL",
+      "repo": "herdr-automations",
+      "resolved_commit": "05e46298479fc3bca5735e98b34762377017af6b",
+      "managed_path": "/Users/younsdus/.config/herdr/plugins/github-installations/dnzzl.automations-c6e92c72ec60/70019-0/checkout",
+      "installed_unix_ms": 1796326145223
+    }
+  },
+  {
     "plugin_id": "dot.terminal-notifier",
     "name": "terminal-notifier notifications",
     "version": "0.1.0",

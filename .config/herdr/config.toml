@@ -15,7 +15,7 @@ delivery = "off"
 row_gap = 1
 rows = [
   ["state_icon", "workspace"],
-  ["branch", "git_status"],
+  ["branch"],
 ]
 
 [ui.sidebar.agents]
@@ -60,11 +60,17 @@ type = "plugin_action"
 command = "pane-equalizer.equalize"
 description = "Equalize pane sizes"
 
+[[keys.command]]
+key = "prefix+a"
+type = "shell"
+command = "herdr plugin pane open --plugin dnzzl.automations --entrypoint board --placement popup"
+
 [keys]
 prefix = "cmd+shift+p"
 goto = "prefix+g"
 next_workspace = "cmd+shift+down"
 previous_workspace = "cmd+shift+up"
+switch_workspace = "prefix+1..9"
 next_tab = ["prefix+n", "ctrl+tab"]
 previous_tab = ["prefix+p", "ctrl+shift+tab"]
 focus_pane_up = ["prefix+k", "cmd+shift+[", "cmd+up"]

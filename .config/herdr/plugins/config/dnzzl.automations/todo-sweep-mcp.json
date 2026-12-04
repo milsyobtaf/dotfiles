@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "bear": {
+      "type": "stdio",
+      "command": "/Applications/Bear.app/Contents/MacOS/bearcli",
+      "args": ["mcp-server", "--only-tags", "work/audible"]
+    }
+  }
+}

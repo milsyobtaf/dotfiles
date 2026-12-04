@@ -1,0 +1,55 @@
+automations:
+  - name: todo-sweep
+    # Every weekday at 11:00 (this Mac's time zone, Eastern).
+    cron: "0 11 * * 1-5"
+    repo: ~/code/_notes
+    # Edit the real todo.md, not a copy in a worktree.
+    workspace: root
+    agent: claude
+    model: sonnet
+    # Auto mode, so it doesn't stop at a permission prompt. --strict-mcp-config loads only the
+    # MCP servers in mcp_config (Bear): Claude starts fast enough to take the typed prompt, and
+    # the job can't reach any other tool.
+    agent_args: ["--permission-mode", "auto", "--strict-mcp-config"]
+    mcp_config: ~/.config/herdr/plugins/config/dnzzl.automations/todo-sweep-mcp.json
+    timeout_minutes: 30
+    # If the laptop was asleep at 11:00, run on wake, but only until 14:00.
+    catch_up_minutes: 180
+    # Close the workspace after a successful run; a failed, timed-out or waiting run stays open.
+    close_workspace: on-success
+    prompt: |
+      Update my global TODO list, ~/code/_notes/todo/todo.md. Follow ~/.claude/rules/todo-sync.md
+      for format, matching and dates, with these limits: this job writes ONLY the global list
+      (never a repo's TODO.md or any other file), and it never commits or pushes.
+
+      Safety, before anything else:
+      - Read the file before every write, and never open it for writing before reading it.
+      - Make each change on the text you read, then check the result still has every "## "
+        heading the file had and is at least as long as before (minus lines you deliberately
+        removed). If not, write nothing and stop with an error.
+      - Don't reorder sections, rewrite anyone else's items, or remove items, except as said below.
+
+      1. Bear follow-ups. With the Bear tools, list the notes tagged #followup (they're all in
+         #work/audible). Keep the section "## Bear follow-ups (`#followup` in `#work/audible`)"
+         in step with them, one item per note:
+         `- [ ] **<note title>.** Source: [Bear note](bear://x-callback-url/open-note?id=<id>) · Added <date>`
+         - Add a note that has no item yet, with today's date.
+         - Update the title of an item whose note was renamed (match by the note id in the link).
+         - A note no longer tagged #followup, or deleted: check its item off with `· Done <today>`.
+         - Keep items I checked off myself as they are.
+
+      2. Repo TODOs. For each git repo under ~/code and ~/github (a folder with .git; don't go
+         inside node_modules, vendor, dist, build, .venv, Pods or other generated folders):
+         - Every TODO.md the repo tracks: its open items that aren't on the global list yet.
+         - TODO, FIXME, XXX and HACK comments in files git tracks (`git grep -n -I -E
+           '\b(TODO|FIXME|XXX|HACK)\b'`), skipping lockfiles, minified or generated files,
+           vendored third-party code, Markdown, and lines that only mention the word.
+         Add what's missing to that repo's section of the global list (create the section, headed
+         `## <repo> (`<path from ~>`)`, if there isn't one), with Source as the repo's TODO.md or
+         `path/file.ext:line`. Match first, so nothing is listed twice. Add at most 25 new
+         code-comment items per run, oldest-committed first, and say how many are left.
+
+      3. Run `/opt/homebrew/bin/prettier --write ~/code/_notes/todo/todo.md`.
+
+      4. Finish with a short summary: items added, updated and checked off, per section, and
+         anything you skipped and why. Then stop; don't wait for a reply.
