@@ -21,7 +21,7 @@ window-colorspace = display-p3
 
 window-padding-x = 16
 window-padding-y = 8
-macos-titlebar-style = native
+macos-titlebar-style = hidden
 macos-titlebar-proxy-icon = hidden
 
 macos-auto-secure-input = true
