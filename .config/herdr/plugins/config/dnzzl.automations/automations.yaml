@@ -30,9 +30,10 @@ automations:
       - Keep the frontmatter (the "---" block at the top) exactly as it is.
       - Don't reorder sections, rewrite anyone else's items, or remove items, except as said below.
 
-      Ignored repos: the frontmatter's `ignoreRepoList` lists repo paths (from ~, matched exactly
-      against the path in a section heading) whose TODOs aren't tracked. Never add items for them,
-      and if a section for one of them exists, delete that whole section.
+      Ignored repos: the frontmatter's `ignoreRepoList` lists folders (from ~) whose repos' TODOs
+      aren't tracked. An entry covers that folder and every repo inside it (a Brazil workspace like
+      ~/code/X holds its repo at ~/code/X/src/X). Never add items for those repos, and if a section
+      for one of them exists (match the path in its heading), delete that whole section.
 
       1. Bear follow-ups. With the Bear tools, list the notes tagged #followup (they're all in
          #work/audible). Keep the section "## Bear follow-ups (`#followup` in `#work/audible`)"
