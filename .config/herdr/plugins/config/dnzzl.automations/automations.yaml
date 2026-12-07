@@ -25,9 +25,14 @@ automations:
       Safety, before anything else:
       - Read the file before every write, and never open it for writing before reading it.
       - Make each change on the text you read, then check the result still has every "## "
-        heading the file had and is at least as long as before (minus lines you deliberately
-        removed). If not, write nothing and stop with an error.
+        heading the file had (except sections of ignored repos, below) and is at least as long as
+        before (minus lines you deliberately removed). If not, write nothing and stop with an error.
+      - Keep the frontmatter (the "---" block at the top) exactly as it is.
       - Don't reorder sections, rewrite anyone else's items, or remove items, except as said below.
+
+      Ignored repos: the frontmatter's `ignoreRepoList` lists repo paths (from ~, matched exactly
+      against the path in a section heading) whose TODOs aren't tracked. Never add items for them,
+      and if a section for one of them exists, delete that whole section.
 
       1. Bear follow-ups. With the Bear tools, list the notes tagged #followup (they're all in
          #work/audible). Keep the section "## Bear follow-ups (`#followup` in `#work/audible`)"
@@ -38,7 +43,8 @@ automations:
          - A note no longer tagged #followup, or deleted: check its item off with `· Done <today>`.
          - Keep items I checked off myself as they are.
 
-      2. Repo TODOs. For each git repo under ~/code and ~/github (a folder with .git; don't go
+      2. Repo TODOs. For each git repo under ~/code and ~/github that isn't on ignoreRepoList (a
+         folder with .git; don't go
          inside node_modules, vendor, dist, build, .venv, Pods or other generated folders):
          - Every TODO.md the repo tracks: its open items that aren't on the global list yet.
          - TODO, FIXME, XXX and HACK comments in files git tracks (`git grep -n -I -E
