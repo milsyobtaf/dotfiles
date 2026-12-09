@@ -41,7 +41,8 @@ automations:
          `- [ ] **<note title>.** Source: [Bear note](bear://x-callback-url/open-note?id=<id>) · Added <date>`
          - Add a note that has no item yet, with today's date.
          - Update the title of an item whose note was renamed (match by the note id in the link).
-         - A note no longer tagged #followup, or deleted: check its item off with `· Done <today>`.
+         - A note no longer tagged #followup, or deleted: check its item off with `· Done <today>`,
+           and remove its `· HUD <date>` field if it has one.
          - Keep items I checked off myself as they are.
 
       2. Repo TODOs. For each git repo under ~/code and ~/github that isn't on ignoreRepoList (a
