@@ -198,7 +198,6 @@ function +pr-vcs() {
 }
 
 # Show virtualenv information
-# TODO: possible to visually overlay this info with pwd if they overlap?
 function +pr-venv() {
     local -a v_venv
 
