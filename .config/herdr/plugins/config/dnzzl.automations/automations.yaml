@@ -64,7 +64,7 @@ automations:
 
   - name: paperwork-daily-review
     # paperwork's Daily Review: suggests Jira changes; pw applies only the ones I pick.
-    # Every weekday at 16:30 (this Mac's time zone).
+    # Every weekday at 11:05 (this Mac's time zone), after todo-sweep.
     cron: "05 11 * * 1-5"
     repo: ~/code/_notes
     workspace: root
@@ -76,7 +76,7 @@ automations:
     # sign-in has lapsed, so the toast says to run mwinit.
     gate: ["sh", "-c", "exec ~/.local/bin/pw review gate"]
     timeout_minutes: 20
-    # If the laptop was asleep at 16:30, run on wake, until 19:30.
+    # If the laptop was asleep at 11:05, run on wake, until 14:05.
     catch_up_minutes: 180
     close_workspace: on-success
     prompt: |
