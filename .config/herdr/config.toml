@@ -4,6 +4,10 @@ onboarding = false
 show_agent_labels_on_pane_borders = false
 pane_borders = "always"
 status_indicators = "symbols"
+# Midway countdown from cockpit (~/code/personal-tools/cockpit), refreshed every second.
+tab_bar_right = [
+  { type = "command", command = "$HOME/.local/bin/cockpit midway", interval_seconds = 1, timeout_seconds = 1 },
+]
 
 [ui.sound]
 enabled = false
@@ -15,14 +19,13 @@ delivery = "off"
 row_gap = 1
 rows = [
   ["state_icon", "workspace"],
-  ["branch"],
 ]
 
 [ui.sidebar.agents]
 row_gap = 0
 rows = [
   [{ token = "tab", fg = "#bdbdc7", bold = true, dim = false }],
-  ["state_icon", "state_text", "agent"],
+  ["state_icon", "state_text"],
 ]
 
 [theme]
@@ -66,7 +69,7 @@ type = "shell"
 command = "herdr plugin pane open --plugin dnzzl.automations --entrypoint board --placement popup"
 
 [keys]
-prefix = "cmd+shift+p"
+prefix = ["cmd+shift+p", "cmd+k"]
 goto = "prefix+g"
 next_workspace = "cmd+shift+down"
 previous_workspace = "cmd+shift+up"
