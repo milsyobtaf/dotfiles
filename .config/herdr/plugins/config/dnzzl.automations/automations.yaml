@@ -38,7 +38,7 @@ automations:
       1. Bear follow-ups. With the Bear tools, list the notes tagged #followup (they're all in
          #work/audible). Keep the section "## Bear follow-ups (`#followup` in `#work/audible`)"
          in step with them, one item per note:
-         `- [ ] **<note title>.** Source: [Bear note](bear://x-callback-url/open-note?id=<id>) · Added <date>`
+         `- [ ] **<note title>** Source: [Bear note](bear://x-callback-url/open-note?id=<id>) · Added <date>`
          - Add a note that has no item yet, with today's date.
          - Update the title of an item whose note was renamed (match by the note id in the link).
          - A note no longer tagged #followup, or deleted: check its item off with `· Done <today>`,
