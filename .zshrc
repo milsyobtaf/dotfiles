@@ -41,7 +41,7 @@ if [[ -n $SSH_CONNECTION ]]; then
   export EDITOR='vim'
 else
   export EDITOR='vim'
-  export VISUAL='nova'
+  export VISUAL='nova --wait'
 fi
 
 # Set $BROWSER to 'Choosy' to force storybook to respect a friggin' default
