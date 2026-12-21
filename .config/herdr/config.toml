@@ -6,7 +6,7 @@ pane_borders = "always"
 status_indicators = "symbols"
 # Midway countdown from cockpit (~/code/personal-tools/cockpit), refreshed every second.
 tab_bar_right = [
-  { type = "command", command = "$HOME/.local/bin/cockpit midway", interval_seconds = 1, timeout_seconds = 1 },
+  { type = "zoom" }, { type = "command", command = "$HOME/.local/bin/cockpit midway", interval_seconds = 1, timeout_seconds = 1 },
 ]
 
 [ui.sound]
