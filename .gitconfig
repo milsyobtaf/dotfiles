@@ -31,6 +31,9 @@
   assume   = update-index --assume-unchanged
   unassume = update-index --no-assume-unchanged
   assumed  = "!git ls-files -v | grep ^h | cut -c 3-"
+# exclude an untracked file in this clone only (.git/info/exclude, never committed)
+  exclude  = "!f() { for p in \"$@\"; do echo \"${GIT_PREFIX}$p\" >> \"$(git rev-parse --git-path info/exclude)\"; done; }; f"
+  excluded = "!grep -v '^#' \"$(git rev-parse --git-path info/exclude)\""
 # remote
   remotes = remote -v                     # show remotes (verbose)
 # reset
