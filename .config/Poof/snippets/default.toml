@@ -17,3 +17,8 @@ description = "Paste current clipboard text"
 trigger = ":sig"
 replace = "Best regards,\nYour Name{{cursor}}"
 description = "Signature snippet with cursor placement"
+
+[[snippets]]
+trigger = ":table"
+replace = "| {{cursor}} |  |\n| --- | --- |\n|  |  |\n|  |  |"
+description = "Empty Markdown table: 2 columns, a header row and 2 body rows"
